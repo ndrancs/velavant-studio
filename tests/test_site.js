@@ -197,7 +197,7 @@ async function runTests() {
       ];
 
       buildSite({ rootDir: ROOT_DIR, distDir: tmpDir, site, projects: mutated });
-      const html = fs.readFileSync(path.join(tmpDir, "index.html"), "utf8");
+      const html = fs.readFileSync(path.join(tmpDir, "ru", "index.html"), "utf8");
       const projHtml = fs.readFileSync(path.join(tmpDir, "projects", "porubezhye", "index.html"), "utf8");
       for (const page of [html, projHtml]) {
         assert.ok(!page.includes(`<script>alert("xss")</script>`), "Raw script tag leaked into HTML");
@@ -446,8 +446,14 @@ async function runTests() {
       await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
       const { port } = server.address();
 
-      const homeRu = await httpGet(port, "/");
+      const defaultHome = await httpGet(port, "/");
+      assert.equal(defaultHome.status, 200);
+      assert.ok(defaultHome.body.startsWith("<!DOCTYPE html>\n<html lang=\"en\">"), "Root homepage should use English");
+      assert.ok(defaultHome.body.includes("In Development"), "Root homepage should render English UI");
+
+      const homeRu = await httpGet(port, "/ru/");
       assert.equal(homeRu.status, 200);
+      assert.ok(homeRu.body.startsWith("<!DOCTYPE html>\n<html lang=\"ru\">"), "Russian homepage should remain available at /ru/");
       assert.ok(homeRu.body.includes("Порубежье"));
       assert.ok(homeRu.body.includes("Багровое досье"));
       assert.ok(homeRu.body.includes("Часовой Ларь"));
@@ -498,6 +504,7 @@ async function runTests() {
       assert.ok(homeEn.body.includes("APK · 74 MB"));
       assert.ok(homeEn.body.includes("APK · 48 MB"));
       assert.ok(homeEn.body.includes("APK · 56 MB"));
+      assert.ok(homeEn.body.includes('href="/ru/"'), "English language switch should point to the Russian homepage");
 
       const proj = await httpGet(port, "/projects/porubezhye/");
       assert.equal(proj.status, 200);
@@ -819,6 +826,7 @@ async function runTests() {
 
     const distPages = [
       "index.html",
+      "ru/index.html",
       "en/index.html",
       "press/index.html",
       "support/index.html",
@@ -842,8 +850,9 @@ async function runTests() {
     assert.equal(relatedForTrassa.length, 3, "Should pick 3 related games");
     assert.ok(relatedForTrassa.every((p) => p.slug !== "trassa-0" && p.status === "released"), "Related games must exclude current game and only include released titles");
 
-    const homeRu = fs.readFileSync(path.join(ROOT_DIR, "dist", "index.html"), "utf8");
+    const homeRu = fs.readFileSync(path.join(ROOT_DIR, "dist", "ru", "index.html"), "utf8");
     const homeEn = fs.readFileSync(path.join(ROOT_DIR, "dist", "en", "index.html"), "utf8");
+    const defaultHome = fs.readFileSync(path.join(ROOT_DIR, "dist", "index.html"), "utf8");
     const pressRu = fs.readFileSync(path.join(ROOT_DIR, "dist", "press", "index.html"), "utf8");
     const pressEn = fs.readFileSync(path.join(ROOT_DIR, "dist", "en", "press", "index.html"), "utf8");
     const projRu = fs.readFileSync(path.join(ROOT_DIR, "dist", "projects", "trassa-0", "index.html"), "utf8");
@@ -852,6 +861,7 @@ async function runTests() {
 
     assert.ok(homeRu.includes("7 релизов и 8 игр в разработке") && homeRu.includes("В разработке"), "RU home should reflect 7 releases and 8 in-dev titles");
     assert.ok(homeEn.includes("7 Releases &amp; 8 Games in Development") && homeEn.includes("In Development"), "EN home should reflect 7 releases and 8 in-dev titles");
+    assert.ok(defaultHome.includes("7 Releases &amp; 8 Games in Development") && defaultHome.startsWith("<!DOCTYPE html>\n<html lang=\"en\">"), "Root home should use English");
     assert.ok(pressRu.includes("Каталог (15 проектов)") && pressRu.includes("7 проектов вышли в релиз"), "RU press page should reflect 7 released / 8 in-dev split");
     assert.ok(pressEn.includes("Catalog (15 Titles)") && pressEn.includes("Seven titles are released"), "EN press page should reflect 7 released / 8 in-dev split");
     assert.ok(!homeRu.includes("12 игр для Android"), "RU home must not contain stale 12-game counter");

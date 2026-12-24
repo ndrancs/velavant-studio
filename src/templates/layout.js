@@ -36,7 +36,7 @@ function renderLayout({
   bodyHtml
 }) {
   const t = site.i18n[lang] || site.i18n.ru;
-  const homeUrl = prefixPath(lang, "/");
+  const homeUrl = lang === "en" ? "/" : "/ru/";
   const releasesUrl = `${homeUrl}#releases`;
   const inDevUrl = `${homeUrl}#in-dev`;
   const studioUrl = `${homeUrl}#studio`;

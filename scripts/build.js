@@ -72,7 +72,7 @@ function buildStudioJsonLd(site, lang) {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: t.siteTitle,
-    url: `${site.baseUrl}${prefixPath(lang, "/")}`,
+    url: `${site.baseUrl}${lang === "en" ? "/" : "/ru/"}`,
     inLanguage: lang === "ru" ? "ru" : "en",
     publisher: {
       "@type": "Organization",
@@ -276,18 +276,22 @@ function buildSite(options = {}) {
     }
   };
 
-  // Home RU & EN
-  for (const lang of ["ru", "en"]) {
+  // English is the default homepage; /en/ remains available as a compatibility route.
+  const homeRoutes = [
+    { lang: "en", route: "/" },
+    { lang: "en", route: "/en/" },
+    { lang: "ru", route: "/ru/" }
+  ];
+  for (const { lang, route } of homeRoutes) {
     const t = site.i18n[lang];
-    const route = prefixPath(lang, "/");
     const html = renderLayout({
       site,
       lang,
       title: t.siteTitle,
       description: t.siteDescription,
-      canonicalPath: route,
-      altRuPath: "/",
-      altEnPath: "/en/",
+      canonicalPath: lang === "en" ? "/" : route,
+      altRuPath: "/ru/",
+      altEnPath: "/",
       ...resolveOgMeta(defaultOgImage, t.siteTitle),
       activeNav: "games",
       structuredData: buildStudioJsonLd(site, lang),
@@ -361,7 +365,7 @@ function buildSite(options = {}) {
     "/privacy/",
     renderLayout({
       site,
-      lang: "ru",
+      lang: "en",
       title: `Privacy Policy / Политика конфиденциальности · ${site.brand}`,
       description: `Bilingual RU/EN Privacy Policy for ${site.brand} (${site.domain}) and studio games.`,
       canonicalPath: "/privacy/",
@@ -386,7 +390,7 @@ function buildSite(options = {}) {
       route,
       renderLayout({
         site,
-        lang: "ru",
+        lang: "en",
         title: `${privacyDocTitle} · Privacy Policy · ${site.brand}`,
         description: privDesc,
         canonicalPath: route,
@@ -404,7 +408,7 @@ function buildSite(options = {}) {
     "/terms/",
     renderLayout({
       site,
-      lang: "ru",
+      lang: "en",
       title: `Terms of Use / Условия использования · ${site.brand}`,
       description: `Bilingual RU/EN Terms of Use for ${site.brand} (${site.domain}), games, applications, and official press kit.`,
       canonicalPath: "/terms/",
@@ -419,15 +423,15 @@ function buildSite(options = {}) {
   // 404.html
   const notFoundHtml = renderLayout({
     site,
-    lang: "ru",
-    title: site.i18n.ru.notFound.title,
-    description: site.i18n.ru.notFound.text,
+    lang: "en",
+    title: site.i18n.en.notFound.title,
+    description: site.i18n.en.notFound.text,
     canonicalPath: "/404.html",
-    altRuPath: "/",
-    altEnPath: "/en/",
-    ...resolveOgMeta(defaultOgImage, site.i18n.ru.notFound.title),
+    altRuPath: "/ru/",
+    altEnPath: "/",
+    ...resolveOgMeta(defaultOgImage, site.i18n.en.notFound.title),
     activeNav: "",
-    bodyHtml: renderNotFoundPage(site)
+    bodyHtml: renderNotFoundPage(site, "en")
   });
   writeFileEnsuringDir(path.join(distDir, "404.html"), notFoundHtml);
 

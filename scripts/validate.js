@@ -110,6 +110,7 @@ function validateDist(options = {}) {
   // 2. Required routes
   const requiredRoutes = [
     "/",
+    "/ru/",
     "/en/",
     "/privacy/",
     "/terms/",

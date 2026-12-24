@@ -811,7 +811,7 @@ function renderProjectPage(site, project, lang, allProjects = []) {
   const t = site.i18n[lang];
   const pp = t.projectPage;
   const loc = project[lang];
-  const homeUrl = prefixPath(lang, "/");
+  const homeUrl = lang === "en" ? "/" : "/ru/";
   const privacyUrl = `/privacy/${project.slug}/`;
   const cover = getProjectCover(project, lang);
   const statusClass = getStatusClass(project);
@@ -2046,8 +2046,12 @@ function renderPressPage(site, projects, lang) {
     </div>`;
 }
 
-function renderNotFoundPage(site) {
-  const nf = site.i18n.ru.notFound;
+function renderNotFoundPage(site, lang = "en") {
+  const nf = site.i18n[lang].notFound;
+  const homeUrl = lang === "en" ? "/" : "/ru/";
+  const otherHomeUrl = lang === "en" ? "/ru/" : "/";
+  const homeLabel = lang === "en" ? "Home (EN)" : "На главную (RU)";
+  const otherHomeLabel = lang === "en" ? "На главную (RU)" : "Home (EN)";
   return `    <section class="section">
       <div class="container">
         <div class="not-found-box">
@@ -2055,8 +2059,8 @@ function renderNotFoundPage(site) {
           <h1 class="page-title">${escapeHtml(nf.heading)}</h1>
           <p class="page-lead" style="margin:0 auto">${escapeHtml(nf.text)}</p>
           <div class="not-found-actions">
-            <a class="btn btn-primary btn-sm" href="/">На главную (RU)</a>
-            <a class="btn btn-secondary btn-sm" href="/en/">Home (EN)</a>
+            <a class="btn btn-primary btn-sm" href="${escapeHtml(homeUrl)}">${escapeHtml(homeLabel)}</a>
+            <a class="btn btn-secondary btn-sm" href="${escapeHtml(otherHomeUrl)}">${escapeHtml(otherHomeLabel)}</a>
             <a class="btn btn-link btn-sm" href="/privacy/">Privacy Policy</a>
           </div>
         </div>
