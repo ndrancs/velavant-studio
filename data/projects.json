@@ -5,7 +5,7 @@
     "featured": true,
     "order": 1,
     "packageId": "ru.porubezhye.game",
-    "version": "1.1.5",
+    "version": "1.1.8",
     "ageRating": "12+",
     "platforms": [
       "Android",
@@ -21,12 +21,12 @@
           "src": "/assets/projects/porubezhye/02_battle.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "Порубежье: пошаговый гекс-бой дружины против нечисти с приметой ×1,5 и золотыми клетками подхода",
-            "en": "Porubezhye: turn-based hex battle showing a folklore weakness multiplier and golden flank tiles"
+            "ru": "Порубежье: пошаговый гекс-бой дружины против нечисти с приёмом «Пролом» в костёр и прогнозом урона",
+            "en": "Porubezhye: turn-based hex battle showing a Break-Through push into a bonfire and combat damage preview"
           },
           "caption": {
-            "ru": "Позиционный гекс-бой: приметы ×1,5 и заход с фланга",
-            "en": "Tactical hex combat: folklore omens and flanking"
+            "ru": "Позиционный гекс-бой: отброс в костёр и прогноз удара",
+            "en": "Tactical hex combat: bonfire push and strike preview"
           }
         },
         {
@@ -114,8 +114,8 @@
         "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk",
         "label": {
-          "ru": "Скачать APK (Android, ~96 МБ)",
-          "en": "Download APK (Android, ~96 MB)"
+          "ru": "Скачать APK (Android, ~113 МБ)",
+          "en": "Download APK (Android, ~113 MB)"
         }
       },
       {
@@ -125,8 +125,8 @@
         "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye-Windows.zip",
         "label": {
-          "ru": "Скачать для ПК (Windows, ~106 МБ)",
-          "en": "Download for PC (Windows, ~106 MB)"
+          "ru": "Скачать для ПК (Windows, ~112 МБ)",
+          "en": "Download for PC (Windows, ~112 MB)"
         }
       },
       {
@@ -196,10 +196,10 @@
       }
     ],
     "privacy": {
-      "effectiveDate": "2026-12-11",
+      "effectiveDate": "2026-12-27",
       "effectiveDateDisplay": {
-        "ru": "11 декабря 2026 г.",
-        "en": "December 11, 2026"
+        "ru": "27 декабря 2026 г.",
+        "en": "December 27, 2026"
       },
       "collectsData": false,
       "offlineOnly": true,
@@ -207,7 +207,7 @@
       "hasAds": false,
       "hasIap": false,
       "hasThirdPartySdk": false,
-      "permissionsCount": 0,
+      "permissionsCount": 1,
       "storesTargeted": [
         "RuStore",
         "Huawei AppGallery",
@@ -216,16 +216,16 @@
         "Google Play"
       ],
       "summary": {
-        "ru": "Текущая сборка игры полностью автономна: 0 разрешений Android, без учётных записей и сторонних трекеров. Прогресс хранится локально на устройстве.",
-        "en": "The current release is 100% offline: 0 Android permissions, no accounts, and no third-party tracking SDKs. Saves are stored locally on your device."
+        "ru": "Текущая сборка игры полностью автономна: 0 сетевых и файловых разрешений (запрашивается только VIBRATE для отключаемого виброотклика в бою), без учётных записей и сторонних трекеров. Прогресс хранится локально на устройстве.",
+        "en": "The current release is 100% offline: 0 network or storage permissions (only android.permission.VIBRATE for optional toggleable haptics), no accounts, and no third-party tracking SDKs. Saves are stored locally on your device."
       },
       "permissions": {
         "ru": [
-          "Приложение не запрашивает ни одного системного разрешения Android (0 разрешений: без доступа к интернету, геолокации, камере, микрофону, контактам, телефонной книге или внешнему хранилищу).",
+          "Приложение запрашивает только одно системное разрешение Android - android.permission.VIBRATE, используемое исключительно для отключаемого виброотклика в бою и интерфейсе (переключатель «Вибрация» в Настройках и паузе). Сетевых, файловых и личных разрешений (интернет, геолокация, камера, микрофон, контакты, телефон, внешнее хранилище) приложение не запрашивает.",
           "Локальное чтение датчика акселерометра устройства (не требует системного разрешения Android) используется исключительно в оперативной памяти для визуального эффекта параллакса на главном экране; показания датчика не сохраняются и не передаются за пределы устройства."
         ],
         "en": [
-          "The application requests zero Android system permissions (0 permissions: no internet, location, camera, microphone, contacts, phone state, or external storage access).",
+          "The application requests only a single Android system permission - android.permission.VIBRATE - used solely for optional in-game haptic feedback (can be disabled via the Vibration toggle in Settings and Pause). Zero network, storage, or personal-data permissions (internet, location, camera, microphone, contacts, phone state, or external storage) are requested.",
           "Local reading of the device accelerometer sensor (requires no Android system permission) is processed exclusively in volatile memory for the main menu parallax tilt effect; sensor readings are never stored or transmitted off the device."
         ]
       },
@@ -245,7 +245,7 @@
     "ru": {
       "title": "Порубежье",
       "fullTitle": "Порубежье: Сказ о воеводе и Нави",
-      "statusLabel": "Релиз v1.1.5 · Android / ПК",
+      "statusLabel": "Релиз v1.1.8 · Android / ПК",
       "genre": "Пошаговая славянская тактика · Офлайн",
       "shortDesc": "Пошаговая тактика старой школы в мрачной славянской сказке и под одну руку на телефоне. У острога встала стужа Марены - отстраивай крепость, собирай дружину и ломай нечисть через её же приметы, а не слепой силой. Полностью офлайн, без рекламы и доната.",
       "longDesc": [
@@ -258,7 +258,7 @@
         "Офлайн",
         "Под одну руку"
       ],
-      "storesNote": "Бесплатно, без рекламы и покупок · Android (RuStore, APK ~96 МБ) и ПК (Windows, itch.io) · Huawei AppGallery и VK Play на проверке",
+      "storesNote": "Бесплатно, без рекламы и покупок · Android (RuStore, APK ~113 МБ) и ПК (Windows, itch.io) · Huawei AppGallery и VK Play на проверке",
       "coverAlt": "Порубежье: воевода Долослав и хозяйка стужи Марена на фоне заснеженного Острога",
       "features": [
         {
@@ -301,7 +301,7 @@
         },
         {
           "label": "Разрешения Android",
-          "value": "0 разрешений"
+          "value": "Только VIBRATE (отключаемая вибрация, 0 сетевых)"
         },
         {
           "label": "Язык игры",
@@ -312,7 +312,7 @@
     "en": {
       "title": "Porubezhye",
       "fullTitle": "Porubezhye: Slavic Tactics RPG",
-      "statusLabel": "Release v1.1.5 · Android / PC",
+      "statusLabel": "Release v1.1.8 · Android / PC",
       "genre": "Turn-based Slavic Tactics · Offline",
       "shortDesc": "An old-school turn-based hex tactics game steeped in dark Slavic folklore and built for one-handed portrait play. Rebuild your frontier fortress, raise a warband, and exploit folklore omens instead of brute-forcing fights. Completely offline, with no ads or paywalls.",
       "longDesc": [
@@ -325,7 +325,7 @@
         "Offline",
         "One-Hand Play"
       ],
-      "storesNote": "Free with no ads or IAP · Android (RuStore, direct APK ~96 MB) and PC (Windows, itch.io) · Huawei AppGallery and VK Play in review",
+      "storesNote": "Free with no ads or IAP · Android (RuStore, direct APK ~113 MB) and PC (Windows, itch.io) · Huawei AppGallery and VK Play in review",
       "coverAlt": "Porubezhye: Voivode Doloslav and frost spirit Marena before the snowbound timber Ostrog",
       "features": [
         {
@@ -368,7 +368,7 @@
         },
         {
           "label": "Android Permissions",
-          "value": "0 permissions requested"
+          "value": "VIBRATE only (toggleable haptics, 0 network)"
         },
         {
           "label": "In-game Language",
