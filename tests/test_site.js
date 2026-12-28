@@ -499,7 +499,7 @@ async function runTests() {
       assert.ok(homeEn.body.includes("APK · 67 MB"));
       assert.ok(homeEn.body.includes("APK · 74 MB"));
       assert.ok(homeEn.body.includes("APK · 48 MB"));
-      assert.ok(homeEn.body.includes("APK · 56 MB"));
+      assert.ok(homeEn.body.includes("APK · 54 MB"));
 
       const proj = await httpGet(port, "/projects/porubezhye/");
       assert.equal(proj.status, 200);
